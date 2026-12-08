@@ -7,7 +7,7 @@ pipeline {
     //     // AWS_REGION = 'us-east-1'
     //     // ECR_REPO = 'llmops-repo'
     //     // IMAGE_TAG = 'latest'
-    }
+    //}
 
     stages {
         stage('Cloning Github repo to Jenkins') {
