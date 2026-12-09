@@ -53,20 +53,20 @@ pipeline {
             }
         }
 
-        // stage('Deploy to ECS Fargate') {
-        //     steps {
-        //         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-token']]) {
-        //             script {
-        //                 sh """
-        //                 aws ecs update-service \
-        //                 --cluster llmops-clusters \
-        //                 --service llmops-defination-service-u6cfdm15 \
-        //                 --force-new-deployment \
-        //                 --region ${AWS_REGION}
-        //                 """
-        //             }
-        //         }
-        //     }
-        // }
+        stage('Deploy to ECS Fargate') {
+            steps {
+                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-token']]) {
+                    script {
+                        sh """
+                        aws ecs update-service \
+                        --cluster multi-ai-agent-cluster \
+                        --service multi-ai-agent-def-service-xzl932q8 \
+                        --force-new-deployment \
+                        --region ${AWS_REGION}
+                        """
+                    }
+                }
+            }
+        }
     }
 }
